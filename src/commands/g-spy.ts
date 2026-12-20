@@ -12,7 +12,7 @@ import {
   type Role,
   type UserContextMenuCommandInteraction
 } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 export const appPermissions = [PermissionFlagsBits.ManageRoles];
 

@@ -9,8 +9,8 @@ import {
   MessageFlags,
   Routes
 } from 'discord.js';
-import type { Application } from '#classes';
-import { env } from '#env';
+import type { Application } from '../application.ts';
+import { env } from '../env.ts';
 
 export function onChatInputCommand(client: Application<true>, interaction: ChatInputCommandInteraction) {
   const inviteURL = `${DefaultRestOptions.api}${Routes.oauth2Authorization()}?client_id=${client.user.id}`;

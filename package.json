@@ -1,7 +1,6 @@
 {
   "name": "gasbot",
   "version": "4.1.0",
-  "description": "A bot to remove and protect you from the letter G.",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
@@ -9,37 +8,31 @@
     "build": "tsc",
     "changelog": "standard-changelog",
     "check": "biome check",
-    "deploy": "node -C development --env-file=.env src/index.ts --deploy",
+    "check:fix": "biome check --write --unsafe",
+    "deploy": "node -C development --env-file=.env src/deploy.ts",
     "dev": "node -C development --watch --env-file=.env src/index.ts",
     "format": "biome format --write",
     "lint": "biome lint",
-    "lint:fix": "biome lint --fix --unsafe",
     "start": "NODE_ENV=production node --env-file=.env --enable-source-maps .",
     "test": "node --run check && node --run typecheck",
     "typecheck": "tsc --noEmit"
   },
-  "imports": {
-    "#*": {
-      "development": "./src/*/index.ts",
-      "default": "./dist/*/index.js"
-    }
-  },
   "dependencies": {
-    "@discordjs/builders": "2.0.0-dev.1777075897-40ce0791a",
+    "@discordjs/builders": "2.0.0-dev.1786968995-99af6d8be",
     "bufferutil": "^4.1.0",
     "dedent": "^1.7.2",
-    "discord.js": "15.0.0-dev.1777075897-40ce0791a",
+    "discord.js": "15.0.0-dev.1786968995-99af6d8be",
     "g-detector": "^1.0.0",
     "typed-env": "^2.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.15",
-    "@types/node": "^25.7.0",
-    "standard-changelog": "^7.0.1",
-    "typescript": "^6.0.3"
+    "@biomejs/biome": "^2.5.10",
+    "@types/node": "^26.3.0",
+    "standard-changelog": "^8.1.0",
+    "typescript": "^7.0.2"
   },
   "engines": {
-    "node": ">=24.4.0"
+    "node": ">=26.0.0"
   },
-  "packageManager": "pnpm@11.1.1"
+  "packageManager": "pnpm@11.24.0"
 }

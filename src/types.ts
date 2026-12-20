@@ -8,16 +8,16 @@ import type {
   RESTPostAPIChatInputApplicationCommandsJSONBody,
   RESTPostAPIContextMenuApplicationCommandsJSONBody
 } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from './application.ts';
 
 export interface Event {
   run(client: Application, ...args: unknown[]): Promise<void>;
 }
 
 interface BaseCommand {
-  appPermissions?: PermissionResolvable[];
+  appPermissions: PermissionResolvable[];
   hasComponent: boolean;
-  dev?: boolean;
+  dev: boolean;
   onInteraction(client: Application, interaction: Interaction, value?: string): Promise<void>;
   onCommand(client: Application, interaction: CommandInteraction): Promise<void>;
   onChatInputCommand(client: Application, interaction: ChatInputCommandInteraction): Promise<void>;
@@ -33,3 +33,15 @@ export type ChatInputCommand = Pick<BaseCommand, 'chatInputCommandData'> & Comma
 export type ContextMenuCommand = Pick<BaseCommand, 'contextMenuCommandData'> & Command;
 
 export type Component = Pick<BaseCommand, 'hasComponent'> & Command;
+
+export function isChatInputCommand(command: Command): command is ChatInputCommand {
+  return 'chatInputCommandData' in command;
+}
+
+export function isContextMenuCommand(command: Command): command is ContextMenuCommand {
+  return 'contextMenuCommandData' in command;
+}
+
+export function isComponent(command: Command): command is Component {
+  return 'hasComponent' in command;
+}

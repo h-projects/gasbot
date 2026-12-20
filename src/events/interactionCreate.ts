@@ -1,13 +1,13 @@
 import { ApplicationIntegrationType, type Interaction, MessageFlags } from 'discord.js';
-import type { Application } from '#classes';
-import { logger } from '#util';
+import type { Application } from '../application.ts';
+import { isChatInputCommand, isContextMenuCommand } from '../types.ts';
 
 export function run(client: Application, interaction: Interaction) {
   if (interaction.isChatInputCommand()) {
-    const command = client.chatInputCommands.get(interaction.commandName);
+    const command = client.commands.get(interaction.commandName);
 
-    if (!command) {
-      return logger.warn(`Unknown chat input command: ${interaction.commandName}`);
+    if (!command || !isChatInputCommand(command)) {
+      return console.warn(`Unknown chat input command: ${interaction.commandName}`);
     }
 
     if (
@@ -32,10 +32,10 @@ export function run(client: Application, interaction: Interaction) {
   }
 
   if (interaction.isContextMenuCommand()) {
-    const command = client.contextMenuCommands.get(interaction.commandName);
+    const command = client.commands.get(interaction.commandName);
 
-    if (!command) {
-      return logger.warn(`Unknown context menu command: ${interaction.commandName}`);
+    if (!command || !isContextMenuCommand(command)) {
+      return console.warn(`Unknown context menu command: ${interaction.commandName}`);
     }
 
     if (
@@ -68,7 +68,7 @@ export function run(client: Application, interaction: Interaction) {
     const component = client.components.get(name);
 
     if (!component) {
-      return logger.warn(`Unknown component: ${name}`);
+      return console.warn(`Unknown component: ${name}`);
     }
 
     if (author !== interaction.user.id) {

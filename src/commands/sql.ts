@@ -1,8 +1,8 @@
 import { inspect } from 'node:util';
 import { ChatInputCommandBuilder } from '@discordjs/builders';
 import { type ChatInputCommandInteraction, ComponentType, MessageFlags } from 'discord.js';
-import type { Application } from '#classes';
-import { database } from '#database';
+import type { Application } from '../application.ts';
+import { database } from '../database.ts';
 
 export async function onChatInputCommand(client: Application, interaction: ChatInputCommandInteraction) {
   const method = interaction.options.getSubcommand(true);

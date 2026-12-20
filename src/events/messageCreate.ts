@@ -1,6 +1,6 @@
 import { type Message, MessageType } from 'discord.js';
-import type { Application } from '#classes';
-import { isSendable } from '#util';
+import type { Application } from '../application.ts';
+import { isSendable } from '../util.ts';
 
 export async function run(client: Application<true>, message: Message<true>) {
   if (

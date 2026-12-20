@@ -1,21 +1,13 @@
 import { ChatInputCommandBuilder } from '@discordjs/builders';
-import { type ChatInputCommandInteraction, ComponentType, MessageFlags, Routes } from 'discord.js';
-import type { Application } from '#classes';
+import { type ChatInputCommandInteraction, ComponentType, MessageFlags } from 'discord.js';
+import type { Application } from '../application.ts';
 
 export async function onChatInputCommand(client: Application<true>, interaction: ChatInputCommandInteraction) {
   const guildId = interaction.options.getString('guild', true);
   const create = interaction.options.getBoolean('create') ?? true;
 
   try {
-    await client.rest.put(Routes.applicationGuildCommands(client.user.id, guildId), {
-      body: create
-        ? [
-            ...client.chatInputCommands.filter(c => c.dev).map(c => c.chatInputCommandData),
-            ...client.contextMenuCommands.filter(c => c.dev).map(c => c.contextMenuCommandData)
-          ]
-        : []
-    });
-
+    await client.deployCommands({ type: 'dev', guildId, delete: !create });
     return interaction.reply({
       content: `${create ? 'Deployed' : 'Deleted'} dev commands in \`${guildId}\``,
       flags: MessageFlags.Ephemeral

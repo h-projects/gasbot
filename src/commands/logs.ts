@@ -14,8 +14,8 @@ import {
   PermissionFlagsBits,
   SelectMenuDefaultValueType
 } from 'discord.js';
-import type { Application } from '#classes';
-import { database } from '#database';
+import type { Application } from '../application.ts';
+import { database } from '../database.ts';
 
 const getComponents = ({
   channelId,

@@ -9,7 +9,7 @@ import {
   type InteractionReplyOptions,
   MessageFlags
 } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 interface RedditResponse {
   memes: {

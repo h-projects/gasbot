@@ -7,7 +7,7 @@ import {
   InteractionContextType,
   MessageFlags
 } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 const version = '4.1.0';
 

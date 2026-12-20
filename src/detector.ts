@@ -9,10 +9,10 @@ import {
   type User
 } from 'discord.js';
 import { blocklist, detect, Level } from 'g-detector';
-import type { Application } from '#classes';
-import { database } from '#database';
-import { env } from '#env';
-import { isSendable } from '#util';
+import type { Application } from './application.ts';
+import { database } from './database.ts';
+import { env } from './env.ts';
+import { isSendable } from './util.ts';
 
 export const LogType = {
   Message: 0,
@@ -97,7 +97,7 @@ export class Detector {
     ]);
   }
 
-  static nicknameRegExp = RegExp(`[${blocklist.join('')}]`, 'giu');
+  static nicknameRegExp = RegExp(`[${blocklist.join('')}]`, 'giv');
   static separatorRegExp = /[.\-_ /\\()[\]]/giu;
   async detectNickname(member: GuildMember) {
     const cleanNickname = member.displayName.replaceAll(Detector.separatorRegExp, '');
@@ -110,6 +110,7 @@ export class Detector {
       !member.manageable ||
       !clientMember.permissions.has(PermissionFlagsBits.ManageNicknames)
     ) {
+      console.log("Hi")
       return;
     }
 

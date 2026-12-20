@@ -6,9 +6,9 @@ import {
   InteractionContextType,
   MessageFlags
 } from 'discord.js';
-import type { Application } from '#classes';
-import { env } from '#env';
-import { fetchTags } from '#util';
+import type { Application } from '../application.ts';
+import { env } from '../env.ts';
+import { fetchTags } from '../util.ts';
 
 export async function onChatInputCommand(client: Application, interaction: ChatInputCommandInteraction) {
   const developers = await fetchTags(client, client.developers);

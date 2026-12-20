@@ -6,7 +6,7 @@ import {
   InteractionContextType,
   MessageFlags
 } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 export function onChatInputCommand(_client: Application, interaction: ChatInputCommandInteraction) {
   return interaction.reply({

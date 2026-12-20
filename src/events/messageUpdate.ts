@@ -1,5 +1,5 @@
 import { type Message, MessageType, type PartialMessage } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 export function run(
   client: Application<true>,

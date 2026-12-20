@@ -1,6 +1,6 @@
 import { ChatInputCommandBuilder } from '@discordjs/builders';
 import { ApplicationIntegrationType, type ChatInputCommandInteraction, InteractionContextType } from 'discord.js';
-import type { Application } from '#classes';
+import type { Application } from '../application.ts';
 
 export function onChatInputCommand(client: Application, interaction: ChatInputCommandInteraction) {
   return interaction.reply(`**Ponq!** ${client.ping}ms`);

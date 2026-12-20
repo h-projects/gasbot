@@ -12,8 +12,8 @@ import {
   PermissionFlagsBits
 } from 'discord.js';
 import { Level } from 'g-detector';
-import type { Application } from '#classes';
-import { database } from '#database';
+import type { Application } from '../application.ts';
+import { database } from '../database.ts';
 
 const getLevelStatement = database.prepare('SELECT level FROM guilds WHERE id = ?');
 const setLevelStatement = database.prepare(`
