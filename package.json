@@ -18,21 +18,27 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@discordjs/builders": "2.0.0-dev.1786968995-99af6d8be",
-    "bufferutil": "^4.1.0",
+    "@discordjs/builders": "2.0.0-dev.1797724923-5c480b201",
+    "bufferutil": "^4.2.0",
     "dedent": "^1.7.2",
-    "discord.js": "15.0.0-dev.1786968995-99af6d8be",
+    "discord.js": "15.0.0-dev.1797724923-5c480b201",
     "g-detector": "^1.0.0",
-    "typed-env": "^2.0.0"
+    "typed-env": "^2.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.10",
-    "@types/node": "^26.3.0",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
     "standard-changelog": "^8.1.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=26.0.0"
   },
-  "packageManager": "pnpm@11.24.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "download",
+      "version": "12.30.1"
+    }
+  }
 }

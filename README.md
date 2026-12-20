@@ -12,6 +12,7 @@
 </div>
 
 ## About
+
 G.A.S Bot was created to defeat the letter G.
 
 ## G Removal

@@ -7,6 +7,7 @@ import {
   ComponentType,
   type GuildMember,
   InteractionContextType,
+  type InteractionReplyOptions,
   MessageFlags,
   PermissionFlagsBits,
   type Role,
@@ -16,25 +17,26 @@ import type { Application } from '../application.ts';
 
 export const appPermissions = [PermissionFlagsBits.ManageRoles];
 
-const getMissingPermissionsComponent = (client: Application, role: Role) => [
-  {
-    type: ComponentType.Container,
-    accentColor: client.color,
-    components: [
-      {
-        type: ComponentType.TextDisplay,
-        content: '# Missinq Permissions'
-      },
-      {
-        type: ComponentType.Separator
-      },
-      {
-        type: ComponentType.TextDisplay,
-        content: `Make sure ${role} is lower than my hiqhest role`
-      }
-    ]
-  }
-];
+const getMissingPermissionsComponent = (client: Application, role: Role) =>
+  [
+    {
+      type: ComponentType.Container,
+      accentColor: client.color,
+      components: [
+        {
+          type: ComponentType.TextDisplay,
+          content: '# Missinq Permissions'
+        },
+        {
+          type: ComponentType.Separator
+        },
+        {
+          type: ComponentType.TextDisplay,
+          content: `Make sure ${role} is lower than my hiqhest role`
+        }
+      ]
+    }
+  ] satisfies InteractionReplyOptions['components'];
 
 const getSuccessComponent = (
   client: Application,
@@ -44,40 +46,41 @@ const getSuccessComponent = (
     | ButtonInteraction<'cached'>,
   member: GuildMember | null,
   role?: Role
-) => [
-  {
-    type: ComponentType.Container,
-    accentColor: client.color,
-    components: [
-      {
-        type: ComponentType.TextDisplay,
-        content: '# Done'
-      },
-      {
-        type: ComponentType.Separator
-      },
-      {
-        type: ComponentType.TextDisplay,
-        content: `${member} was marked as a ${role}`
-      },
-      {
-        type: ComponentType.Separator
-      },
-      {
-        type: ComponentType.ActionRow,
-        components: [
-          {
-            type: ComponentType.Button,
-            style: ButtonStyle.Secondary,
-            customId: interaction.isButton() ? interaction.customId : `g-spy:${member?.id}:${interaction.user.id}`,
-            label: interaction.isButton() ? (member ? 'Reverted' : 'Invalid User') : 'Revert',
-            disabled: interaction.isButton()
-          }
-        ]
-      }
-    ]
-  }
-];
+) =>
+  [
+    {
+      type: ComponentType.Container,
+      accentColor: client.color,
+      components: [
+        {
+          type: ComponentType.TextDisplay,
+          content: '# Done'
+        },
+        {
+          type: ComponentType.Separator
+        },
+        {
+          type: ComponentType.TextDisplay,
+          content: `${member} was marked as a ${role}`
+        },
+        {
+          type: ComponentType.Separator
+        },
+        {
+          type: ComponentType.ActionRow,
+          components: [
+            {
+              type: ComponentType.Button,
+              style: ButtonStyle.Secondary,
+              customId: interaction.isButton() ? interaction.customId : `g-spy:${member?.id}:${interaction.user.id}`,
+              label: interaction.isButton() ? (member ? 'Reverted' : 'Invalid User') : 'Revert',
+              disabled: interaction.isButton()
+            }
+          ]
+        }
+      ]
+    }
+  ] satisfies InteractionReplyOptions['components'];
 
 export async function onCommand(
   client: Application,

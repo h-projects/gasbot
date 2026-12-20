@@ -110,7 +110,6 @@ export class Detector {
       !member.manageable ||
       !clientMember.permissions.has(PermissionFlagsBits.ManageNicknames)
     ) {
-      console.log("Hi")
       return;
     }
 
